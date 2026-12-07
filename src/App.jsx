@@ -37,14 +37,14 @@ const CONTENT_DATA = {
       subtitle: "אני לא רק מאפיין מוצרים — אני גם בונה אותם. ארבעה פרויקטים שבניתי מקצה לקצה באמצעות קוד, כלי AI ואוטומציות.",
       projects: [
         { 
-          title: "TaxFree Solutions", 
-          subtitle: "מערכת אוטומטית המפשטת ומייעלת את תהליך ההגשה של בקשות להחזרי מס.",
+          title: "Fin Tax", 
+          subtitle: "מערכת מבוססת AI להגשת בקשות להחזרי מס, המפשטת ומייעלת את התהליך.",
           desc: "בניית פלטפורמה end-to-end שמרכזת מידע פיננסי, מבצעת ולידציה אוטומטית למסמכים, ומנחה את המשתמש בתהליך צעד-אחר-צעד עד להגשה. המערכת משלבת ממשקים ל-APIs ממשלתיים, ביצוע OCR והטמעה של המידע לתוך טופס ממשלתי, טריגרים אוטומטיים לעדכון סטטוס, ושכבת ממשק משתמש אינטואיטיבית שמקטינה את כמות הטעויות. מבחינתי זה היה תרגיל בפרודוקטיזציה של תהליך רגולטורי מורכב למוצר פשוט ומדיד.", 
           icon: <FileText size={22} /> 
         },
         { 
-          title: "Smart Investment Tracker", 
-          subtitle: "סקרייפר ומערכת ניתוח סנטימנט פיננסי מפורומים ורשתות לטובת החלטות השקעה.",
+          title: "Momentum AI Trader", 
+          subtitle: "התראות מסחר אוטומטיות בזמן אמת על מניות NASDAQ, מבוססות ניתוח סנטימנט וסקרייפינג.",
           desc: "הקמתי Pipeline שמסנן דיונים מפורומים ואתרים נבחרים, מנקה את הדאטה ומנתח סנטימנט באמצעות מודלי שפה ו-LLMs. המערכת מאגדת את המידע ללוח דשבורד אחד, שמציג מגמות, buzz סביב מניות ספציפיות ותובנות פעולה פרקטיות למשקיע. המטרה הייתה לחבר בין תחושות שוק לאינדיקטורים מדידים, ולהדגים איך AI יכול לשפר תהליכי קבלת החלטות פיננסיות.", 
           icon: <LineChart size={22} /> 
         },
@@ -66,6 +66,16 @@ const CONTENT_DATA = {
       title: "Impact & Results",
       labels: { challenge: "האתגר", solution: "הפתרון", impact: "האימפקט", artifacts: "תוצרים" },
       projects: [
+        {
+          id: "00",
+          company: "The Phoenix",
+          role: "AI Product Manager",
+          description: "AI והמרות במשפכי מכירה דיגיטליים של ביטוח.",
+          challenge: "שיפור המרות במכירת ביטוח רכב דיגיטלי והטמעת יכולות AI בתהליכי מכירה וחידוש.",
+          solution: "ניתוח נקודות נשירה, בדיקות A/B, מוקאפים ואפיון PRD, ועוזר מכירות טקסטואלי 'Roni' (טרום־ייצור). בנוסף: Hashkal, פתרון ביטוח רכב ייעודי לחשב הכללי במשרד האוצר.",
+          impact: "שיפור בהמרה בביטוח רכב דיגיטלי, ועבודה מול בעלי עניין מרמת מנהלי מוקדים ועד הנהלה בכירה.",
+          artifacts: ["UX Mockups", "PRDs", "A/B Testing", "Market Research"]
+        },
         {
           id: "01",
           company: "IronCircle",
@@ -111,7 +121,8 @@ const CONTENT_DATA = {
     experience: {
       title: "מסלול קריירה",
       jobs: [
-        { company: "IronCircle", role: "Senior Product Manager", period: "2025 — היום", desc: "הובלת אסטרטגיית AI-Native ומנועי Retention." },
+        { company: "The Phoenix", role: "AI Product Manager", period: "2026 — היום", desc: "AI והמרות במשפכי מכירה דיגיטליים של ביטוח." },
+        { company: "IronCircle", role: "Senior Product Manager", period: "2025 — 2026", desc: "הובלת אסטרטגיית AI-Native ומנועי Retention." },
         { company: "GO7", role: "Lead Product Manager", period: "2023 — 2025", desc: "סקילינג של פלטפורמת PSS ו-White-Label ללקוחות גלובליים." },
         { company: "Matrix / EL AL", role: "Senior Product Manager", period: "2020 — 2023", desc: "טרנספורמציה דיגיטלית ב-Scale." },
         { company: "Migdal Insurance", role: "Product Manager", period: "2017 — 2020", desc: "מערכות B2B מורכבות ורגולציה." },
@@ -168,14 +179,14 @@ const CONTENT_DATA = {
       subtitle: "I don't just design products—I build them. Four end-to-end projects I developed using code, AI tools, and automations.",
       projects: [
         { 
-          title: "Tax Refund Automation", 
-          subtitle: "An automated system simplifying and streamlining the tax refund request process.",
+          title: "Fin Tax", 
+          subtitle: "An AI-powered tax refund filing system that simplifies and streamlines the process.",
           desc: "Built an end-to-end platform that centralizes financial data, auto-validates documents, and guides users step-by-step. The system integrates with government APIs, performs OCR for form population, utilizes automated status triggers, and features an intuitive UI to minimize errors. For me, this was an exercise in productizing a complex regulatory process into a simple, measurable product.", 
           icon: <FileText size={22} /> 
         },
         { 
-          title: "Smart Investment Tracker", 
-          subtitle: "A scraper and financial sentiment analysis system for forums and networks to aid investment decisions.",
+          title: "Momentum AI Trader", 
+          subtitle: "Automated real-time NASDAQ trading alerts based on scraping and sentiment analysis.",
           desc: "Created a data pipeline that filters discussions from select forums, cleans the data, and analyzes sentiment using LLMs. The system aggregates this into a single dashboard displaying trends, stock-specific buzz, and actionable insights. The goal was to connect market sentiment with measurable indicators, showcasing how AI can enhance financial decision-making.", 
           icon: <LineChart size={22} /> 
         },
@@ -197,6 +208,16 @@ const CONTENT_DATA = {
       title: "Impact & Results",
       labels: { challenge: "Challenge", solution: "Solution", impact: "Impact", artifacts: "Artifacts" },
       projects: [
+        {
+          id: "00",
+          company: "The Phoenix",
+          role: "AI Product Manager",
+          description: "AI and conversion in digital insurance sales funnels.",
+          challenge: "Improving digital motor insurance conversion and embedding AI into sales and renewal flows.",
+          solution: "Drop-off analysis, A/B tests, UX mockups and PRDs, plus 'Roni', a text-based AI sales assistant (pre-production). Also Hashkal, a dedicated motor insurance solution for the Accountant General at the Ministry of Finance.",
+          impact: "Improved digital motor insurance conversion, working with stakeholders from call-center managers to senior leadership.",
+          artifacts: ["UX Mockups", "PRDs", "A/B Testing", "Market Research"]
+        },
         {
           id: "01",
           company: "IronCircle",
@@ -242,7 +263,8 @@ const CONTENT_DATA = {
     experience: {
       title: "Career Timeline",
       jobs: [
-        { company: "IronCircle", role: "Senior Product Manager", period: "2025 — Present", desc: "Leading AI-Native strategy and retention engines." },
+        { company: "The Phoenix", role: "AI Product Manager", period: "2026 — Present", desc: "AI and conversion in digital insurance sales funnels." },
+        { company: "IronCircle", role: "Senior Product Manager", period: "2025 — 2026", desc: "AI-Native strategy and retention engines." },
         { company: "GO7", role: "Lead Product Manager", period: "2023 — 2025", desc: "Global PSS scale and White-Label platform." },
         { company: "Matrix / EL AL", role: "Senior Product Manager", period: "2020 — 2023", desc: "Enterprise-wide digital transformation." },
         { company: "Migdal Insurance", role: "Product Manager", period: "2017 — 2020", desc: "Complex B2B platforms and Insurtech." },
