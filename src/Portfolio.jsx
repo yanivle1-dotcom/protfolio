@@ -4,6 +4,15 @@ import portrait from './photos/yaniv.webp';
 
 const ids = ['about','work','method','contact'];
 const number = i => String(i).padStart(2,'0');
+const languageKey = 'yaniv-portfolio-language';
+
+function initialLanguage() {
+  try {
+    return window.localStorage.getItem(languageKey) === 'he' ? 'he' : 'en';
+  } catch {
+    return 'en';
+  }
+}
 
 function Arrow({up=false}) {
   return up ? <span aria-hidden="true">↑</span> : <span className="pf-arrow" aria-hidden="true">↘</span>;
@@ -30,7 +39,7 @@ function CaseArt({i,labels}) {
 }
 
 export default function Portfolio() {
-  const [lang,setLang] = useState('he');
+  const [lang,setLang] = useState(initialLanguage);
   const page = useRef(null);
   const t = portfolio[lang];
   useEffect(()=>{
@@ -45,6 +54,14 @@ export default function Portfolio() {
     const root = document.documentElement;
     if (window.self === window.top && !document.querySelector('.file-card')) { root.lang=lang; root.dir=lang === 'he' ? 'rtl':'ltr'; }
   },[lang]);
+  function chooseLanguage(nextLanguage) {
+    setLang(nextLanguage);
+    try {
+      window.localStorage.setItem(languageKey,nextLanguage);
+    } catch {
+      // The toggle still works when browser storage is unavailable.
+    }
+  }
   function jump(e,id,focus=false) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const target=page.current?.querySelector(`#${id}`);
@@ -60,8 +77,8 @@ export default function Portfolio() {
         <a className="pf-wordmark" href="#portfolio-top" onClick={e=>jump(e,'portfolio-top')}><Mark/><span>{t.name}</span></a>
         <nav aria-label={lang==='he'?'ניווט ראשי':'Main navigation'}>{t.nav.map((text,i)=><a key={ids[i]} href={`#${ids[i]}`} onClick={e=>jump(e,ids[i],true)}>{text}</a>)}</nav>
         <div className="pf-languages" aria-label={lang==='he'?'שפה':'Language'} role="group" dir="ltr">
-          <button type="button" lang="en" aria-label="English" aria-pressed={lang==='en'} onClick={()=>setLang('en')}>EN</button>
-          <button type="button" lang="he" aria-label="עברית" aria-pressed={lang==='he'} onClick={()=>setLang('he')}>עב</button>
+          <button type="button" lang="en" aria-label="English" aria-pressed={lang==='en'} onClick={()=>chooseLanguage('en')}>EN</button>
+          <button type="button" lang="he" aria-label="עברית" aria-pressed={lang==='he'} onClick={()=>chooseLanguage('he')}>עב</button>
         </div>
       </div>
     </header>
